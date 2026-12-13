@@ -16,7 +16,7 @@ Galactic War Overhaul replaces the TITANS star systems with its own. When both m
 
 ## License
 
-This mod is licensed under [CC BY 4.0](LICENSE), with two exceptions. The following files are derived from Planetary Annihilation code, created by Uber Entertainment and owned by Planetary Annihilation Inc. since 2018. CC BY 4.0 does not apply to them, and they remain under their owner's terms:
+This mod is licensed under the [MIT License](LICENSE), with two exceptions. The following files are derived from Planetary Annihilation code, created by Uber Entertainment and owned by Planetary Annihilation Inc. since 2018. The MIT License does not apply to them, and they remain under their owner's terms:
 
 - `ui/main/game/galactic_war/shared/js/systems/pa-normal.js`
 - `ui/main/game/galactic_war/shared/js/systems/titans-normal.js`
