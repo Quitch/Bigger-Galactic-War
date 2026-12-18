@@ -26,6 +26,7 @@ test/ export-ignore
 .nvmrc export-ignore
 .prettierignore export-ignore
 .prettierrc export-ignore
+.sonarcloud.properties export-ignore
 .stylelintrc.json export-ignore
 CLAUDE.md export-ignore
 CONTRIBUTING.md export-ignore
