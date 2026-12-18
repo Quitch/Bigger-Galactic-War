@@ -101,11 +101,13 @@ base files (everything else is Prettier reformatting):
    planets are slow to generate. The `Radius: [1500, 1500]` entries are gas giants
    (`Biomes: ["gas"]`) and are intentionally left alone.
 
-Note the two files use different AMD forms on purpose: `pa-normal.js` is a plain
-value module (`define([ ...templates... ]);` — its factory was dropped as
-unnecessary), while `titans-normal.js` keeps `define([dep], function(...))` because
-it depends on `systems/planets` for its `fromRandomList` planet pools. Both dropped
-the base file's `// !LOCNS:galactic_war` translation marker.
+Both files must keep a factory. RequireJS reads a lone array passed to `define` as
+a dependency list, not a value, so `define([ ...templates... ]);` makes the module
+`undefined` and leaves classic wars with no templates (#9). `pa-normal.js` uses the
+base file's `define([], function () { return [...]; })`, and `titans-normal.js` uses
+`define([dep], function (...))` because it depends on `systems/planets` for its
+`fromRandomList` planet pools. Both dropped the base file's `// !LOCNS:galactic_war`
+translation marker.
 
 ### Galaxy view fix
 
