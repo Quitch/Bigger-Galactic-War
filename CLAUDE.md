@@ -31,7 +31,7 @@ npm run lint:js         # eslint .
 npm run format:check    # prettier --check .
 npm run format:write    # prettier --write .
 npm test                # node --test
-npm run test:coverage   # the tests, failing under 80% line coverage of ui/**
+npm run test:coverage   # the tests, failing under 80% line coverage of ui/mods/**
 npm run verify          # lint:js + format:check + test:coverage
 ```
 
@@ -54,7 +54,8 @@ engine globals. `test/scenes.test.js` runs `size.js` and `zoom.js` as their scen
 do, against copies of the stock `#game-size` options and `gw_balance.js` arrays.
 `test/templates.test.js` loads the two star system templates as RequireJS does,
 so a template module whose value is not a list of groups fails (#9), and checks
-the `Players` bands and radius caps described below. Objects a script builds
+the `Players` bands and radius caps described below. The templates are data, so
+the coverage floor counts only the scene scripts under `ui/mods/`. Objects a script builds
 belong to that scope's realm: pass them through `plain()` before
 `assert.deepEqual`.
 

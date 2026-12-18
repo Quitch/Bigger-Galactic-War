@@ -74,6 +74,24 @@ describe("size.js", () => {
 
     assert.deepEqual(localised, ["#game-size"]);
   });
+
+  it("logs the error when the scene has no GW require context", () => {
+    const { ctx, balance } = stockGwStart();
+    delete ctx.requireGW;
+
+    loadScene(ctx, "gw_start");
+
+    assert.equal(balance.numberOfSystems.length, 5);
+    assert.equal(ctx.console.lines.error.length, 2);
+    assert.equal(
+      ctx.console.lines.error[0],
+      "ReferenceError: requireGW is not defined"
+    );
+    assert.match(
+      ctx.console.lines.error[1],
+      /^Bigger Galactic War: ReferenceError: requireGW is not defined\n/
+    );
+  });
 });
 
 describe("zoom.js", () => {
