@@ -10,9 +10,9 @@ five (VAST/GIGANTIC/RIDICULOUS/MARATHON), unlocks the larger star system
 templates the base game ships but never uses, and centres/zooms the galaxy map on
 the player when a war is opened.
 
-It ships as plain JS loaded by the game's embedded Chrome 40 — no build step, no
-bundler, no test suite, and no CI. There are only twelve tracked files; the whole
-mod is four JS files plus `modinfo.json`.
+It ships as plain JS loaded by the game's embedded Chrome 40, with no build step
+and no bundler. The whole mod is four JS files plus `modinfo.json`; the rest of
+the repo is tooling, tests, and docs.
 
 The base game install (a `media` folder under Steam's `.../Planetary Annihilation
 Titans/`) is not part of this repo and lives at a different path on every
@@ -30,12 +30,15 @@ npm ci                  # install pinned tooling (only needed once / after deps 
 npm run lint:js         # eslint .
 npm run format:check    # prettier --check .
 npm run format:write    # prettier --write .
-npm run verify          # lint:js + format:check
+npm test                # node --test
+npm run test:coverage   # the tests, failing under 80% line coverage of ui/mods/**
+npm run verify          # lint:js + format:check + test:coverage
 ```
 
 Dev dependencies float on minor releases (`^`), so `npm ci` reproduces the
-lockfile while `npm update` picks up minor/patch bumps. There is no CI, so
-`verify` is the whole automated gate.
+lockfile while `npm update` picks up minor/patch bumps. `lodash` is pinned at
+3.9.3, the version PA ships. `.github/workflows/ci.yml` runs `npm run verify` on
+every push and pull request.
 
 `.prettierrc` pins `trailingComma: "es5"` — Prettier's own default (`"all"`) emits
 trailing commas in function calls, which is ES2017 syntax that PA's Chrome 40
@@ -43,9 +46,22 @@ cannot parse, so this setting is a runtime requirement rather than a style
 preference. `endOfLine: "auto"` is there because the repo checks out CRLF on
 Windows under `.gitattributes`' `text=auto`.
 
-Verification of behaviour is in-game: install/symlink the mod as a client mod, start a new
-Galactic War, and check the size dropdown plus the generated systems. Nothing here
-can be exercised under Node.
+## Testing
+
+[scripts/lib/scene-loader.js](scripts/lib/scene-loader.js) runs the shipped files
+unchanged, each test in its own global scope with lodash 3.9.3 and fakes for the
+engine globals. `test/scenes.test.js` runs `size.js` and `zoom.js` as their scenes
+do, against copies of the stock `#game-size` options and `gw_balance.js` arrays.
+`test/templates.test.js` loads the two star system templates as RequireJS does,
+so a template module whose value is not a list of groups fails (#9), and checks
+the `Players` bands and radius caps described below. The templates are data, so
+the coverage floor counts only the scene scripts under `ui/mods/`. Objects a script builds
+belong to that scope's realm: pass them through `plain()` before
+`assert.deepEqual`.
+
+The tests cannot see the base game, so check in game as well: install the mod as a
+client mod, start a new Galactic War, and check the size dropdown plus the
+generated systems. A classic war (`--no-content`) uses `pa-normal.js`.
 
 ## Architecture
 
