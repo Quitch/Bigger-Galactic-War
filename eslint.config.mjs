@@ -175,6 +175,17 @@ export default defineConfig([
       "lodash/prefer-wrapper-method": "off",
     },
   },
+  {
+    // Node-side tests and their harness, not shipped, so not bound by Chrome 40.
+    files: ["scripts/**/*.js", "test/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   // Prettier config last to disable conflicting rules
   prettier,
 ]);
