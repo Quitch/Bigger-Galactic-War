@@ -10,7 +10,7 @@ five (VAST/GIGANTIC/RIDICULOUS/MARATHON), unlocks the larger star system
 templates the base game ships but never uses, and centres/zooms the galaxy map on
 the player when a war is opened.
 
-It ships as plain JS loaded by the game's embedded Chrome 40 — no build step, no
+It ships as plain JS loaded by the game's embedded Chromium 150 (CEF) — no build step, no
 bundler, no test suite, and no CI. There are only twelve tracked files; the whole
 mod is four JS files plus `modinfo.json`.
 
@@ -37,10 +37,8 @@ Dev dependencies float on minor releases (`^`), so `npm ci` reproduces the
 lockfile while `npm update` picks up minor/patch bumps. There is no CI, so
 `verify` is the whole automated gate.
 
-`.prettierrc` pins `trailingComma: "es5"` — Prettier's own default (`"all"`) emits
-trailing commas in function calls, which is ES2017 syntax that PA's Chrome 40
-cannot parse, so this setting is a runtime requirement rather than a style
-preference. `endOfLine: "auto"` is there because the repo checks out CRLF on
+`.prettierrc` keeps `trailingComma: "es5"`, which PA's old Chrome 40 UI needed;
+Prettier's own default (`"all"`) would reformat every file. `endOfLine: "auto"` is there because the repo checks out CRLF on
 Windows under `.gitattributes`' `text=auto`.
 
 Verification of behaviour is in-game: install/symlink the mod as a client mod, start a new
@@ -119,18 +117,17 @@ file, and shadowing should stay a last resort.
 
 ## Conventions
 
-- Shipped code must run on PA's embedded Chrome 40. `eslint.config.mjs` sets
-  `ecmaVersion: 6` with a comment noting only partial ES6 support — in practice
-  write ES5, and assume the globals declared there (`requireGW`, `locTree`,
-  `model`, `_`, plus browser/jQuery/AMD).
+- Shipped code must run on PA's embedded Chromium 150 (CEF): ES2026 and nothing
+  later, and no top-level `let`, `const` or `class`, because every script in a
+  scene shares one global scope and a name clash is a SyntaxError.
+  `eslint.config.mjs` enforces both. Assume the globals declared there
+  (`requireGW`, `locTree`, `model`, `_`, plus browser/jQuery/AMD).
 - `curly: ["error", "all"]` is the one rule added on top of `js/recommended`.
 - The `eslint-plugin-lodash` `v3` rules apply to `ui/**` only (`_` is a PA runtime
-  global). Every non-`prefer-*` rule is on; of the `prefer-*` rules only
-  `prefer-get`, `prefer-includes`, and `prefer-startswith` are kept, where the
-  lodash method stands in for a post-ES5 feature Chrome 40 lacks. ESLint is held at
-  9.x because that plugin calls `context.getSourceCode`, which ESLint 10 removed,
-  and `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs
-  ESLint >= 10.6).
+  global). Every non-`prefer-*` rule is on, and every `prefer-*` rule is off.
+  ESLint is held at 9.x because that plugin calls `context.getSourceCode`, which
+  ESLint 10 removed, and `eslint-plugin-es-x` is held at 9.x for the same reason
+  (its 10.x needs ESLint >= 10.6).
 - Prettier is applied to the whole repo including the shadowed system files
   (that reformatting is already committed — don't revert it, and don't mistake it
   for a behavioural change when diffing against the base game).
