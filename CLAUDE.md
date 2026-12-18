@@ -143,5 +143,7 @@ file, and shadowing should stay a last resort.
   `master` has the plain identifier and a real version. A release is a CHANGELOG
   entry, the `modinfo.json` version/build/date bump, and a `vX.Y.Z` tag.
 - SonarCloud analyses this project (`Quitch_Bigger-Galactic-War`, org `quitch`) via
-  automatic analysis — the `.sonarcloud.properties` file was removed on purpose.
-  Don't try to run the Sonar CLI.
+  automatic analysis. `.sonarcloud.properties` holds only `sonar.cpd.exclusions`
+  for the two system templates: they are data that repeat each other, so any edit
+  to them counted as new duplication and failed the gate. `6a568f4` removed the
+  file's old `sonar.projectVersion`; don't add it back. Don't try to run the Sonar CLI.
