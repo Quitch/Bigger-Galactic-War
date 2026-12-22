@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v1.2.1 - 2026-12-22
 
 - Fixed star systems failing to generate in Galactic War without TITANS
 
