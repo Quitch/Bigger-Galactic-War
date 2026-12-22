@@ -38,7 +38,7 @@ npm run verify          # lint:js + format:check + test:coverage
 Dev dependencies float on minor releases (`^`), so `npm ci` reproduces the
 lockfile while `npm update` picks up minor/patch bumps. `lodash` is pinned at
 3.9.3, the version PA ships. `.github/workflows/ci.yml` runs `npm run verify` on
-every push and pull request.
+every pull request and on pushes to `develop` and `master`.
 
 `.prettierrc` pins `trailingComma: "es5"` — Prettier's own default (`"all"`) emits
 trailing commas in function calls, which is ES2017 syntax that PA's Chrome 40
@@ -154,10 +154,11 @@ file, and shadowing should stay a last resort.
   for a behavioural change when diffing against the base game).
 - `develop` is the default and working branch; `master` carries releases. The
   develop-branch `modinfo.json` deliberately uses the DEV identity
-  (`com.pa.quitch.biggergw-dev`, display name suffixed `DEV`, `"version": "dev"`)
-  so it can be installed alongside the released mod; the released `modinfo.json` on
-  `master` has the plain identifier and a real version. A release is a CHANGELOG
-  entry, the `modinfo.json` version/build/date bump, and a `vX.Y.Z` tag.
+  (`com.pa.quitch.biggergw-dev`, display name suffixed `DEV`) so it can be installed
+  alongside the released mod; the released `modinfo.json` on `master` has the plain
+  identifier and display name. Every other field, `version` included, is the same on
+  both branches. A release is a CHANGELOG entry, the `modinfo.json` version/build/date
+  bump, and a `vX.Y.Z` tag.
 - SonarCloud analyses this project (`Quitch_Bigger-Galactic-War`, org `quitch`) via
   automatic analysis. `.sonarcloud.properties` holds only `sonar.cpd.exclusions`
   for the two system templates: they are data that repeat each other, so any edit
