@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.2.1 - 2026-12-22
+
+- Fixed star systems failing to generate in Galactic War without TITANS
+
 ## v1.2.0 - 2021-08-06
 
 - Fixed large galaxies starting upside down
