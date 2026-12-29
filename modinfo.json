@@ -16,5 +16,6 @@
     "gw_play": ["coui://ui/mods/com.pa.quitch.biggergw/zoom.js"]
   },
   "priority": 100,
-  "github": "https://github.com/Quitch/Bigger-Galactic-War"
+  "github": "https://github.com/Quitch/Bigger-Galactic-War",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
