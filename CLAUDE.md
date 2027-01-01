@@ -142,11 +142,10 @@ file, and shadowing should stay a last resort.
   `eslint.config.mjs` enforces both. Assume the globals declared there
   (`requireGW`, `locTree`, `model`, `_`, plus browser/jQuery/AMD).
 - `curly: ["error", "all"]` is the one rule added on top of `js/recommended`.
-- The `eslint-plugin-lodash` `v3` rules apply to `ui/**` only (`_` is a PA runtime
-  global). Every non-`prefer-*` rule is on, and every `prefer-*` rule is off.
-  ESLint is held at 9.x because that plugin calls `context.getSourceCode`, which
-  ESLint 10 removed, and `eslint-plugin-es-x` is held at 9.x for the same reason
-  (its 10.x needs ESLint >= 10.6).
+- Write new code with native JS, not lodash. Replace an existing lodash call only
+  when you change the code around it, and check the edge cases first: lodash
+  methods accept `null` and `undefined`, and `_.forEach` stops when its callback
+  returns `false`.
 - Prettier is applied to the whole repo including the shadowed system files
   (that reformatting is already committed — don't revert it, and don't mistake it
   for a behavioural change when diffing against the base game).
