@@ -40,8 +40,9 @@ lockfile while `npm update` picks up minor/patch bumps. `lodash` is pinned at
 3.9.3, the version PA ships. `.github/workflows/ci.yml` runs `npm run verify` on
 every pull request and on pushes to `develop` and `master`.
 
-`.prettierrc` keeps `trailingComma: "es5"`, which PA's old Chrome 40 UI needed;
-Prettier's own default (`"all"`) would reformat every file. `endOfLine: "auto"` is there because the repo checks out CRLF on
+`.prettierrc` keeps `trailingComma: "es5"`, which PA's old Chrome 40 UI needed.
+Prettier's own default (`"all"`) runs in CEF too, but switching would only
+reformat files. `endOfLine: "auto"` is there because the repo checks out CRLF on
 Windows under `.gitattributes`' `text=auto`.
 
 ## Testing
